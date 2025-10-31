@@ -1,26 +1,79 @@
 @import "tailwindcss";
+@import "./animation.css";
+@import 'boxicons/css/boxicons.min.css';
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+    --color-dark-primary: #0A0A0A;
+    --color-dark-secondary: #181818;
+    --color-blue-primary: #1E3A8A;
+    --color-overlay: rgba(56, 71, 83, 0.6);
+
+    --animate-modal-close: modal-out 0.3s both;
+    --animate-modal-open: modal-in 0.3s 0.1s both;
+    --animate-modal-out: modal-in 0.5s reverse both;
+    --animate-blink: blink 0.7s step-end infinite;
+    --animate-fade-out-left: fade-out-left 0.2s ease-in-out forwards;
+    --animate-typing: typing 1.3s steps(20) infinite alternate, blink-2 .7s infinite;
+    --animate-l26: l26 1s infinite steps(12);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+    --font-atkinson: var(--atkinson);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+@layer utilities {
+    input:-webkit-autofill {
+        box-shadow: 0 0 0 1000px #F6F5F5 inset !important;
+        -webkit-text-fill-color: #000 !important;
+    }
+
+    .dark input:-webkit-autofill {
+        box-shadow: 0 0 0 1000px var(--color-dark-secondary) inset !important;
+        -webkit-text-fill-color: #fff !important;
+    }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.ql-editor h1 {
+    @apply font-bold;
 }
+
+.ql-editor h2 {
+    @apply font-semibold;
+}
+
+/*.ql-editor:empty::before,*/
+/*.ql-editor > p:only-child:empty::before,*/
+/*.ql-editor > p:only-child:has(br):only-child::before {*/
+/*    content: 'Tulis content disini...';*/
+/*    color: #aaa;*/
+/*    font-style: italic;*/
+/*    pointer-events: none;*/
+/*    position: absolute;*/
+/*}*/
+
+/*:root {*/
+/*  --background: #ffffff;*/
+/*  --foreground: #171717;*/
+/*}*/
+
+/*@theme inline {*/
+/*  --color-background: var(--background);*/
+/*  --color-foreground: var(--foreground);*/
+/*  --font-sans: var(--font-geist-sans);*/
+/*  --font-mono: var(--font-geist-mono);*/
+/*}*/
+
+/*@media (prefers-color-scheme: dark) {*/
+/*  :root {*/
+/*    --background: #0a0a0a;*/
+/*    --foreground: #ededed;*/
+/*  }*/
+/*}*/
+
+/*body {*/
+/*  background: var(--background);*/
+/*  color: var(--foreground);*/
+/*  font-family: Arial, Helvetica, sans-serif;*/
+/*}*/

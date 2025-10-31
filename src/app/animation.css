@@ -1,0 +1,73 @@
+@keyframes modal-in {
+    0% {
+        opacity: 0;
+        visibility: hidden;
+        transform: scale(0.5);
+    }
+    100% {
+        opacity: 1;
+        visibility: visible;
+        transform: scale(1);
+    }
+}
+
+@keyframes modal-out {
+    0% {
+        opacity: 1;
+        visibility: visible;
+        transform: scale(1);
+    }
+    100% {
+        opacity: 0;
+        visibility: hidden;
+        transform: scale(0.5);
+    }
+}
+
+@keyframes typing {
+    0% {
+        width: 0;
+        visibility: hidden
+    }
+    80% {
+        width: 100%;
+    }
+    100% {
+        width: 100%;
+    }
+}
+
+@keyframes blink {
+    50% {
+        background-color: transparent
+    }
+}
+
+@keyframes blink-2 {
+    50% {
+        border-color: transparent
+    }
+}
+
+@keyframes fade-out-left {
+    0% {
+        opacity: 1;
+        transform: translateX(0%);
+        clipPath: inset(0% 0% 0% 0%);
+    }
+    50% {
+        opacity: 0.5;
+        transform: translateX(-5%);
+    }
+    100% {
+        opacity: 0;
+        transform: translateX(-10%);
+        clipPath: inset(0% 100% 0% 0%);
+    }
+}
+
+@keyframes l26 {
+    100% {
+        transform: rotate(1turn);
+    }
+}
